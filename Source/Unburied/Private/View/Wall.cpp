@@ -18,6 +18,7 @@ AWall::AWall()
 	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Mesh"));
 	Mesh->SetStaticMesh(Cube.Object);
 	Mesh->SetCollisionProfileName(UCollisionProfile::BlockAll_ProfileName);
+	Mesh->CanCharacterStepUpOn = ECB_No; // Otherwise characters climb walls lower than half a metre.
 	SetRootComponent(Mesh);
 }
 

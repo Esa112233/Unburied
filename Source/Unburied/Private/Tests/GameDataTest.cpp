@@ -8,12 +8,11 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Guid.h"
 #include "Misc/Paths.h"
+#include "Tests/TestFlags.h"
 #include "Tests/TestWorld.h"
 
 namespace
 {
-	constexpr EAutomationTestFlags TestFlags = EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter;
-
 	/** A copy of Content/Data that a test may change. It is deleted afterwards. */
 	class FDataCopy
 	{

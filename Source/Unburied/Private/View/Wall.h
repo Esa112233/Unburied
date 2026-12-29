@@ -5,7 +5,7 @@
 
 class UMaterialInstanceDynamic;
 
-/** A solid block that turns see-through when it hides the player's character. */
+/** A solid block that nobody can climb, if it is at least 40 cm high. It turns see-through when it hides the player's character. */
 UCLASS()
 class AWall : public AActor
 {

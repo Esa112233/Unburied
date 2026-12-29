@@ -10,6 +10,7 @@
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/IConsoleManager.h"
+#include "Tests/TestRoom.h"
 #include "TimerManager.h"
 #include "View/ShapeBodyComponent.h"
 #include "View/Wall.h"
@@ -80,10 +81,22 @@ namespace
 		}
 	}
 
+	/** A 14 by 14 metre room around Morrow to walk in. */
+	void ShowRoom(const TArray<FString>& Args, UWorld* World)
+	{
+		if (const APawn* Player = FindPlayer(World))
+		{
+			SpawnTestRoom(*World, Player->GetActorLocation() - FVector(0.0, 0.0, Player->GetSimpleCollisionHalfHeight()), 1400.0, 200.0);
+			SavePicture(Args, World);
+		}
+	}
+
 	FAutoConsoleCommandWithWorldAndArgs ShowCharactersCommand(TEXT("Unburied.ShowCharacters"), TEXT("Shows every kind of character facing eight ways."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&ShowCharacters));
 	FAutoConsoleCommandWithWorldAndArgs ShowWallsCommand(TEXT("Unburied.ShowWalls"), TEXT("Puts one wall in front of Morrow and one behind."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&ShowWalls));
+	FAutoConsoleCommandWithWorldAndArgs ShowRoomCommand(TEXT("Unburied.ShowRoom"), TEXT("Puts four walls around Morrow, to try walking in a room."),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&ShowRoom));
 }
 
 #endif
