@@ -17,6 +17,8 @@ ATestFighter::ATestFighter()
 {
 	PrimaryActorTick.bCanEverTick = true;
 	GetCharacterMovement()->bRunPhysicsWithNoController = true;
+	Commands = CreateDefaultSubobject<UPlayerCommandComponent>(TEXT("Commands"));
+	Commands->SetHandler([this](const FPlayerCommand& Command) { return HandleCommand(Command); });
 }
 
 void ATestFighter::Tick(float DeltaSeconds)
@@ -41,7 +43,7 @@ float ATestFighter::TakeDamage(float Damage, const FDamageEvent& Event, AControl
 	return Damage;
 }
 
-void ATestFighter::HandleCommand(const FPlayerCommand& Command)
+bool ATestFighter::HandleCommand(const FPlayerCommand& Command)
 {
 	switch (Command.Action)
 	{
@@ -49,27 +51,32 @@ void ATestFighter::HandleCommand(const FPlayerCommand& Command)
 		MoveDirection = Command.Direction;
 		break;
 	case EPlayerAction::Attack:
-		TryAttack();
-		break;
+		return TryAttack();
 	case EPlayerAction::Drift:
 		LaunchCharacter(FVector(MoveDirection * DriftSpeed, 0.0), true, false);
 		break;
 	default:
 		break;
 	}
+	return true;
 }
 
-void ATestFighter::TryAttack()
+bool ATestFighter::TryAttack()
 {
 	const double Now = GetWorld()->GetTimeSeconds();
-	if (!Target.IsValid() || Now < NextAttackTime || GetDistanceTo(Target.Get()) > Reach)
+	if (Now < NextAttackTime)
 	{
-		return;
+		return false;
+	}
+	if (!Target.IsValid() || GetDistanceTo(Target.Get()) > Reach)
+	{
+		return true; // A miss.
 	}
 
 	FRandomStream& Random = UClimbSubsystem::Get(this).GetRandom();
 	NextAttackTime = Now + Random.FRandRange(0.3f, 0.9f);
 	Target->TakeDamage(Random.FRandRange(5.0f, 15.0f), FDamageEvent(), nullptr, this);
+	return true;
 }
 
 #endif
