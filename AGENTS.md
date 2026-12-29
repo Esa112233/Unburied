@@ -15,6 +15,15 @@ Unburied is an action roguelike made in Unreal Engine 5. This repository builds 
 9. If a ticket can be read in two ways, ask before building.
 10. Work on a branch named after the issue, and open a pull request that says "Closes #" and its number. Include a short note: what changed, how to try it, and anything a person must check.
 
+## Rules for level and art tickets
+
+- Files in `Content/Art` are allowed when an art ticket asks for them. Import them with `Tools/ImportArt.py`, and never change a room's layout or a hit time to suit the art.
+- The finished look must match Hades in quality. Plain shapes and default materials are temporary. An art ticket is done only when a person has passed the pass or fail table in `docs/art-direction.md`.
+- If a ticket needs a painting, a sculpt or an animation that doesn't exist yet, say exactly which file is needed, its size and where to save it. Do not build a stand-in from code and call it finished.
+- Read `docs/level-design.md`, `docs/art-direction.md` and `docs/art-guide.md` before any level or art ticket.
+
+## Units, tools and words
+
 **Units:** tickets use metres, seconds and health points. Unreal measures in centimetres, so 1 metre in a ticket is 100 units in the engine. **Tools:** Unreal Engine 5 with C++, on Windows. All numbers are starting points for testing.
 
 **Words used:** Morrow is the player's character. A climb is one attempt. The Threshold is the place Morrow returns to. A scar is the lasting mark of the last death. The Tenant is the final boss, living in Morrow's body.
@@ -66,3 +75,23 @@ Unburied is an action roguelike made in Unreal Engine 5. This repository builds 
 | #38 | Play a hundred climbs automatically | Testing the idea | AI | P1 | 3 | #22, #26, #27, #28, #32 |
 | #39 | Tune how the fighting feels | Testing the idea | Human | P0 | 3 | #16, #17, #19, #21, #36 |
 | #40 | Test with ten players and decide what is next | Testing the idea | Human | P0 | 5 | #33, #35, #39 |
+| #47 | Load room layouts and check them against the rules | Level design | AI | P0 | 3 | #3 |
+| #48 | Build a playable grey room from its layout | Level design | AI, then human check | P0 | 3 | #47, #6, #7, #19 |
+| #49 | Use the six rooms and their waves in a climb | Level design | AI | P0 | 2 | #48, #20, #22 |
+| #50 | Paint three target pictures | Art: first slice | Human, with AI help | P0 | 5 | Nothing |
+| #51 | Build the art pipeline | Art: first slice | AI | P0 | 5 | #48 |
+| #52 | Finish the Forge room | Art: first slice | Human, with AI help | P0 | 13 | #50, #51 |
+| #53 | Finish Morrow | Art: first slice | Human, with AI help | P0 | 13 | #50, #51, #9, #11 |
+| #54 | Finish the shielded soldier | Art: first slice | Human, with AI help | P0 | 8 | #53, #16 |
+| #55 | Finish the combat effects | Art: first slice | AI, then human check | P0 | 8 | #53, #54 |
+| #56 | Bring the Forge to life | Art: first slice | AI, then human check | P0 | 3 | #52 |
+| #57 | Check the slice against the quality bar | Art: first slice | Human | P0 | 2 | #52, #53, #54, #55, #56 |
+| #58 | Finish the Hall and the Quarry | Art: full prototype | Human, with AI help | P0 | 13 | #57 |
+| #59 | Finish the Gallery, the Court and the Narrows | Art: full prototype | Human, with AI help | P0 | 13 | #58 |
+| #60 | Finish the crawler and the tendril | Art: full prototype | Human, with AI help | P0 | 13 | #57, #17, #18 |
+| #61 | Finish Morrow's other moves and scars | Art: full prototype | Human, with AI help | P0 | 8 | #57, #10, #12, #26, #27, #28 |
+| #62 | Finish the Threshold | Art: full prototype | Human, with AI help | P0 | 13 | #57, #33 |
+| #63 | Finish the Tenant's home | Art: full prototype | Human, with AI help | P0 | 13 | #57, #29 |
+| #64 | Finish the Tenant | Art: full prototype | Human, with AI help | P0 | 13 | #53, #63 |
+| #65 | Add sound and music for the three places | Art: full prototype | Human, with AI help | P1 | 8 | #59, #62, #63 |
+| #66 | Check speed with all the art in place | Art: full prototype | AI, then human check | P0 | 3 | #59, #60, #64 |
