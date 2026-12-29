@@ -19,8 +19,8 @@ function Write-Check([bool]$Passed, [string]$Name) {
 
 function Start-Test([string]$Name, [string]$Arguments) {
 	$process = Start-Process cmd.exe -PassThru -NoNewWindow `
-		-ArgumentList "/c Tools\Test.bat $Arguments -abslog=`"$copy\Saved\$Name.log`"" `
-		-WorkingDirectory $copy -RedirectStandardOutput "$copy\Saved\$Name.out"
+		-ArgumentList "/c Tools\Test.bat $Arguments -abslog=`"$copy\Saved\$Name.log`" >nul" `
+		-WorkingDirectory $copy
 	$null = $process.Handle # Without this, Windows PowerShell loses the exit code.
 	return $process
 }
@@ -47,8 +47,8 @@ try {
 		if ((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory -lt 5MB) { $good.WaitForExit() }
 		$bad = Start-Test 'Fail' '-FailSampleTest'
 		$good.WaitForExit(); $bad.WaitForExit()
-		$ranGood = Select-String -Quiet -Path "$copy\Saved\Pass.out" -SimpleMatch 'Result={Success} Name={Sample}'
-		$ranBad = Select-String -Quiet -Path "$copy\Saved\Fail.out" -SimpleMatch 'Result={Fail} Name={Sample}'
+		$ranGood = Select-String -Quiet -Path "$copy\Saved\Pass.log" -SimpleMatch 'Result={Success} Name={Sample}'
+		$ranBad = Select-String -Quiet -Path "$copy\Saved\Fail.log" -SimpleMatch 'Result={Fail} Name={Sample}'
 		Write-Check ($ranGood -and $good.ExitCode -eq 0) "Test.bat runs the sample test (exit code $($good.ExitCode))"
 		Write-Check ($ranBad -and $bad.ExitCode -ne 0) "Test.bat returns an error code when the test fails (exit code $($bad.ExitCode))"
 	}
