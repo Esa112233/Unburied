@@ -1,0 +1,23 @@
+{
+	"MaxWindingUp": 2,
+	"Soldier": {
+		"MaxHealth": 60,
+		"Damage": 15,
+		"Windup": 0.7,
+		"BlockAngle": 120
+	},
+	"Crawler": {
+		"MaxHealth": 25,
+		"Damage": 8,
+		"GroupMin": 3,
+		"GroupMax": 5,
+		"HearingRange": 10
+	},
+	"Tendril": {
+		"MaxHealth": 40,
+		"Damage": 10,
+		"Windup": 0.8,
+		"Reach": 5,
+		"PullDistance": 3
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"CleanCut": {
+		"FirstHitDamage": 2,
+		"LaterHitDamage": 0.9
+	},
+	"Ragged": {
+		"MaxHealth": 0.85,
+		"KillHeal": 2,
+		"KillHealBelow": 0.5
+	},
+	"BrokenBone": {
+		"TrapDamageToMorrow": 0.5,
+		"TrapDamageToEnemies": 2,
+		"DriftRechargeTime": 1.2
+	}
+}

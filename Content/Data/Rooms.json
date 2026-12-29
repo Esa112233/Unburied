@@ -1,0 +1,15 @@
+{
+	"EncountersPerClimb": 5,
+	"SpawnWarningTime": 1,
+	"MinSpawnDistance": 3,
+	"EnemiesLeftForNextWave": 1,
+	"SpikeTrap": {
+		"Damage": 20,
+		"ArmTime": 0.5,
+		"RearmTime": 2
+	},
+	"Rewards": {
+		"Heal": 25,
+		"DamageBonus": 0.1
+	}
+}
