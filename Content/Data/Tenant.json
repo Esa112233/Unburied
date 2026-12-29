@@ -1,0 +1,26 @@
+{
+	"MaxHealth": 600,
+	"PhaseTwoBelow": 0.5,
+	"Combo": {
+		"Hits": 3,
+		"Damage": 12
+	},
+	"Leap": {
+		"Damage": 18
+	},
+	"Sweep": {
+		"Damage": 15
+	},
+	"Drain": {
+		"Damage": 1,
+		"Interval": 2,
+		"StopsAtHealth": 1
+	},
+	"Counters": {
+		"Sword": {
+			"AttacksTaken": 3,
+			"StepBackDistance": 3,
+			"Damage": 16
+		}
+	}
+}
