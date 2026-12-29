@@ -11,6 +11,11 @@ namespace
 {
 	void CheckObject(const FJsonObject& Object, const UStruct& Type, const FString& Path, TArray<FString>& Problems);
 
+	bool IsColour(const FString& Text)
+	{
+		return Text.Len() == 7 && Text[0] == TEXT('#') && Text.RightChop(1).FindLastCharByPredicate([](TCHAR Char) { return !FChar::IsHexDigit(Char); }) == INDEX_NONE;
+	}
+
 	/** Checks that a value fits the property. The engine's own conversion turns bad values into 0. */
 	void CheckValue(const TSharedPtr<FJsonValue>& Value, const FProperty& Property, const FString& Path, TArray<FString>& Problems)
 	{
@@ -33,6 +38,14 @@ namespace
 		}
 		else if (const FStructProperty* Struct = CastField<FStructProperty>(&Property))
 		{
+			if (Struct->Struct == TBaseStructure<FColor>::Get())
+			{
+				if (Type != EJson::String || !IsColour(Value->AsString()))
+				{
+					Problems.Add(Path + TEXT(" must be a colour such as \"#1565FF\""));
+				}
+				return;
+			}
 			if (Type != EJson::Object)
 			{
 				Problems.Add(Path + TEXT(" must be a group of fields in { }"));

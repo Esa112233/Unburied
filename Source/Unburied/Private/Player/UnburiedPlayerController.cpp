@@ -8,6 +8,7 @@
 #include "InputMappingContext.h"
 #include "InputModifiers.h"
 #include "Player/PlayerCommandComponent.h"
+#include "View/FixedCameraManager.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogUnburiedInput, Log, All);
 
@@ -20,6 +21,7 @@ namespace
 AUnburiedPlayerController::AUnburiedPlayerController()
 {
 	bShowMouseCursor = true;
+	PlayerCameraManagerClass = AFixedCameraManager::StaticClass();
 }
 
 void AUnburiedPlayerController::BeginPlay()

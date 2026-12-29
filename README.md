@@ -42,7 +42,7 @@ If Unreal Engine is not found, set `UE_ROOT` to its folder, such as `D:\Epic\UE_
 
 ## Changing a number
 
-Every game number is in `Content/Data`: `Player.json`, `Enemies.json`, `Rooms.json`, `Scars.json` and `Tenant.json`. Distances are in metres, times in seconds, and damage in health points.
+Every game number is in `Content/Data`: `Player.json`, `Enemies.json`, `Rooms.json`, `Scars.json`, `Tenant.json` and `View.json` (the camera and colours). Distances are in metres, times in seconds, and damage in health points.
 
 Save the file and press Play. No compiling is needed. If you are already playing, open the console and type `Unburied.ReloadData`.
 

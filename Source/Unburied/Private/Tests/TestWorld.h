@@ -46,8 +46,8 @@ public:
 	/** Picks a point from the climb's random stream, within HalfSize of the centre on X and Y. */
 	FVector RandomPoint(double HalfSize, double Height) const;
 
-	/** Adds a player, as if someone sat down at this computer. They get the usual character for the game mode. */
-	APlayerController& AddPlayer(TSubclassOf<APlayerController> ControllerClass);
+	/** Adds a player, as if someone sat down at this computer. They get this character, or Morrow if there is none. */
+	APlayerController& AddPlayer(TSubclassOf<APlayerController> ControllerClass, APawn* Character = nullptr);
 
 	/** Moves time forward by one step. */
 	void Step();

@@ -2,6 +2,7 @@
 
 #if WITH_DEV_AUTOMATION_TESTS
 
+#include "Data/GameDataSubsystem.h"
 #include "InputCoreTypes.h"
 #include "InputKeyEventArgs.h"
 #include "Tests/TestFighter.h"
@@ -16,20 +17,15 @@ namespace
 	struct FInputFixture
 	{
 		FTestWorld TestWorld{1};
-		ATestPlayerController& Controller;
 		ATestFighter& Character;
+		ATestPlayerController& Controller;
 		TArray<FPlayerCommand> Received;
 
 		FInputFixture()
-			: Controller(*CastChecked<ATestPlayerController>(&TestWorld.AddPlayer(ATestPlayerController::StaticClass())))
-			, Character(TestWorld.Spawn<ATestFighter>(FVector(0.0, 0.0, 100.0)))
+			: Character(TestWorld.Spawn<ATestFighter>(FVector(0.0, 0.0, 100.0)))
+			, Controller(*CastChecked<ATestPlayerController>(&TestWorld.AddPlayer(ATestPlayerController::StaticClass(), &Character)))
 		{
 			Character.Commands->SetHandler([this](const FPlayerCommand& Command) { Received.Add(Command); return true; });
-			if (APawn* Usual = Controller.GetPawn())
-			{
-				Usual->Destroy(); // It starts in the same place, and would push the character.
-			}
-			Controller.Possess(&Character);
 			TestWorld.Step();
 			Received.Reset();
 		}
@@ -46,11 +42,11 @@ namespace
 			return Received.FilterByPredicate([Action](const FPlayerCommand& Command) { return Command.Action == Action; }).Num();
 		}
 
-		/** The direction of the last command of this kind, or a value that matches nothing. */
+		/** The direction of the last command of this kind, as up and right on the screen. */
 		FVector2D Last(EPlayerAction Action) const
 		{
 			const int32 Index = Received.FindLastByPredicate([Action](const FPlayerCommand& Command) { return Command.Action == Action; });
-			return Index == INDEX_NONE ? FVector2D(-99.0, -99.0) : Received[Index].Direction;
+			return Index == INDEX_NONE ? FVector2D(-99.0, -99.0) : Received[Index].Direction.GetRotated(-UGameDataSubsystem::Get(&Character).View.Camera.Turn);
 		}
 	};
 }
@@ -90,7 +86,7 @@ bool FInputMoveTest::RunTest(const FString& Parameters)
 			Fixture.Last(EPlayerAction::Move).Equals(Expected, 0.001));
 	};
 
-	// The camera looks along X, so up on the screen is X and right is Y.
+	// X is up on the screen and Y is right.
 	const TPair<FKey, FVector2D> Keys[] = {
 		{EKeys::W, FVector2D(1.0, 0.0)}, {EKeys::S, FVector2D(-1.0, 0.0)}, {EKeys::D, FVector2D(0.0, 1.0)}, {EKeys::A, FVector2D(0.0, -1.0)}};
 	for (const TPair<FKey, FVector2D>& Key : Keys)
@@ -112,11 +108,6 @@ bool FInputMoveTest::RunTest(const FString& Parameters)
 	Fixture.Send(EKeys::Gamepad_LeftY, IE_Axis, 0.0f);
 	Check(TEXT("Left stick at rest"), FVector2D::ZeroVector);
 
-	// With the camera turned a quarter to the right, up on the screen is Y.
-	Fixture.Controller.SetControlRotation(FRotator(0.0, 90.0, 0.0));
-	Fixture.TestWorld.Run(0.1);
-	Fixture.Send(EKeys::W, IE_Pressed);
-	Check(TEXT("W with a turned camera"), FVector2D(0.0, 1.0));
 	return true;
 }
 
@@ -131,7 +122,8 @@ bool FInputAimTest::RunTest(const FString& Parameters)
 			Fixture.Last(EPlayerAction::Aim).Equals(Expected, 0.001));
 	};
 
-	Fixture.Controller.MouseOverWorld = FVector2D(300.0, 0.0);
+	const double Turn = UGameDataSubsystem::Get(&Fixture.Character).View.Camera.Turn;
+	Fixture.Controller.MouseOverWorld = FVector2D(300.0, 0.0).GetRotated(Turn);
 	Fixture.TestWorld.Step();
 	Check(TEXT("Mouse"), FVector2D(1.0, 0.0));
 
@@ -141,7 +133,7 @@ bool FInputAimTest::RunTest(const FString& Parameters)
 	Fixture.TestWorld.Run(0.1);
 	Check(TEXT("A still mouse does not take over from the stick"), FVector2D(0.0, 1.0));
 
-	Fixture.Controller.MouseOverWorld = FVector2D(0.0, -300.0);
+	Fixture.Controller.MouseOverWorld = FVector2D(0.0, -300.0).GetRotated(Turn);
 	Fixture.Send(EKeys::LeftMouseButton, IE_Pressed);
 	Check(TEXT("Moving the mouse takes over"), FVector2D(0.0, -1.0));
 	TestTrue(TEXT("A click comes after the aim of the same step"), Fixture.Received.Last().Action == EPlayerAction::Attack);
