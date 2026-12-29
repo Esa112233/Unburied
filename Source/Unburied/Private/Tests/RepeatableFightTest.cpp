@@ -9,14 +9,13 @@
 #include "Misc/Paths.h"
 #include "Player/UnburiedPlayerController.h"
 #include "Tests/TestFighter.h"
+#include "Tests/TestFlags.h"
 #include "Tests/TestWorld.h"
 #include "TimerManager.h"
 #include "View/Wall.h"
 
 namespace
 {
-	constexpr EAutomationTestFlags TestFlags = EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter;
-
 	struct FFightResult
 	{
 		TArray<FVector> SpawnPositions;

@@ -4,14 +4,13 @@
 
 #include "Camera/PlayerCameraManager.h"
 #include "Data/GameDataSubsystem.h"
+#include "Tests/TestFlags.h"
 #include "Tests/TestPlayerController.h"
 #include "Tests/TestWorld.h"
 #include "View/Wall.h"
 
 namespace
 {
-	constexpr EAutomationTestFlags TestFlags = EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter;
-
 	/** Whether this point is inside the picture of a 16 by 9 screen. */
 	bool IsOnScreen(const APlayerCameraManager& Camera, const FVector& Point)
 	{

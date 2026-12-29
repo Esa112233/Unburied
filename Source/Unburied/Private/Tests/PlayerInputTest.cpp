@@ -6,13 +6,12 @@
 #include "InputCoreTypes.h"
 #include "InputKeyEventArgs.h"
 #include "Tests/TestFighter.h"
+#include "Tests/TestFlags.h"
 #include "Tests/TestPlayerController.h"
 #include "Tests/TestWorld.h"
 
 namespace
 {
-	constexpr EAutomationTestFlags TestFlags = EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter;
-
 	/** A character that writes down the commands it gets, controlled by a player at this computer. */
 	struct FInputFixture
 	{
