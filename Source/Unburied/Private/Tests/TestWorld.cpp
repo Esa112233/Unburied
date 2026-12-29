@@ -51,7 +51,7 @@ FVector FTestWorld::RandomPoint(double HalfSize, double Height) const
 	return FVector(X, Y, Height);
 }
 
-APlayerController& FTestWorld::AddPlayer(TSubclassOf<APlayerController> ControllerClass)
+APlayerController& FTestWorld::AddPlayer(TSubclassOf<APlayerController> ControllerClass, APawn* Character)
 {
 	World->GetAuthGameMode()->PlayerControllerClass = ControllerClass;
 
@@ -60,7 +60,14 @@ APlayerController& FTestWorld::AddPlayer(TSubclassOf<APlayerController> Controll
 	GameInstance->AddLocalPlayer(Player, FPlatformUserId::CreateFromInternalId(0));
 	FString Error;
 	verifyf(Player->SpawnPlayActor(FString(), Error, World.Get()), TEXT("%s"), *Error);
-	return *Player->GetPlayerController(World.Get());
+
+	APlayerController& Controller = *Player->GetPlayerController(World.Get());
+	if (Character)
+	{
+		Controller.GetPawn()->Destroy(); // Morrow, who would otherwise stand in the way.
+		Controller.Possess(Character);
+	}
+	return Controller;
 }
 
 void FTestWorld::Step()

@@ -1,0 +1,22 @@
+{
+	"Camera": {
+		"AngleDown": 45,
+		"Turn": 45,
+		"Distance": 22,
+		"FieldOfView": 45,
+		"FollowTime": 0.15
+	},
+	"WallFade": {
+		"Opacity": 0.25,
+		"Time": 0.2
+	},
+	"Colours": {
+		"Morrow": "#1565FF",
+		"Soldier": "#D01818",
+		"Crawler": "#FF7A00",
+		"Tendril": "#7A22C9",
+		"Tenant": "#E0119D",
+		"Front": "#101010",
+		"Wall": "#8A8F98"
+	}
+}

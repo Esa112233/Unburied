@@ -7,9 +7,11 @@
 #include "Internationalization/Regex.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
+#include "Player/UnburiedPlayerController.h"
 #include "Tests/TestFighter.h"
 #include "Tests/TestWorld.h"
 #include "TimerManager.h"
+#include "View/Wall.h"
 
 namespace
 {
@@ -21,10 +23,18 @@ namespace
 		TArray<FTestDamageEvent> Events;
 		TArray<float> FinalHealth;
 		TArray<FVector> FinalPositions;
+		bool bWallFaded = false;
+	};
+
+	enum class EFightCamera
+	{
+		NoPlayer,
+		On,
+		Off
 	};
 
 	/** Morrow's stand-in follows a script for 10 seconds while two enemies chase and hit it. */
-	FFightResult RunScriptedFight(int32 Seed)
+	FFightResult RunScriptedFight(int32 Seed, EFightCamera Camera = EFightCamera::NoPlayer)
 	{
 		FFightResult Result;
 		FTestWorld TestWorld(Seed);
@@ -45,6 +55,23 @@ namespace
 			Fighters[Index]->bAutomatic = true;
 		}
 
+		// Half a ring of walls on the camera's side, so that it has something to fade.
+		TArray<AWall*> Walls;
+		if (Camera != EFightCamera::NoPlayer)
+		{
+			for (const FVector& Place : {FVector(-1500.0, 0.0, 200.0), FVector(0.0, -1500.0, 200.0)})
+			{
+				Walls.Add(&TestWorld.Spawn<AWall>(Place));
+				Walls.Last()->SetSize(Place.X != 0.0 ? FVector(50.0, 3000.0, 3000.0) : FVector(3000.0, 50.0, 3000.0));
+			}
+			APlayerController& Controller = TestWorld.AddPlayer(AUnburiedPlayerController::StaticClass(), Fighters[0]);
+			if (Camera == EFightCamera::Off)
+			{
+				Controller.PlayerCameraManager->Destroy();
+				Controller.PlayerCameraManager = nullptr;
+			}
+		}
+
 		TArray<FScriptedCommand> Script = {
 			{0.0, {EPlayerAction::Move, FVector2D(1.0, 0.0)}},
 			{1.0, {EPlayerAction::Drift}},
@@ -63,6 +90,10 @@ namespace
 		{
 			Result.FinalHealth.Add(Fighter->Health);
 			Result.FinalPositions.Add(Fighter->GetActorLocation());
+		}
+		for (const AWall* Wall : Walls)
+		{
+			Result.bWallFaded |= Wall->GetOpacity() < 1.0f;
 		}
 		return Result;
 	}
@@ -129,6 +160,22 @@ bool FDifferentSeedTest::RunTest(const FString& Parameters)
 		TestNotEqual(FString::Printf(TEXT("Spawn position %d"), Index), First.SpawnPositions[Index], Second.SpawnPositions[Index]);
 	}
 	TestFalse(TEXT("Different fights have the same damage events"), First.Events == Second.Events);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCameraFightTest, "Unburied.Foundations.View.CameraDoesNotChangeFight", TestFlags)
+
+bool FCameraFightTest::RunTest(const FString& Parameters)
+{
+	const FFightResult On = RunScriptedFight(1234, EFightCamera::On);
+	const FFightResult Off = RunScriptedFight(1234, EFightCamera::Off);
+
+	TestTrue(TEXT("The camera ran and faded a wall"), On.bWallFaded);
+	TestFalse(TEXT("The camera ran when it was off"), Off.bWallFaded);
+	TestTrue(TEXT("There was a fight"), !On.Events.IsEmpty());
+	TestTrue(TEXT("Same damage events"), On.Events == Off.Events);
+	TestTrue(TEXT("Same final health"), On.FinalHealth == Off.FinalHealth);
+	TestTrue(TEXT("Same final positions"), On.FinalPositions == Off.FinalPositions);
 	return true;
 }
 

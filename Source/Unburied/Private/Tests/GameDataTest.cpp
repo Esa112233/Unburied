@@ -21,7 +21,7 @@ namespace
 		FDataCopy()
 			: Folder(FPaths::ProjectSavedDir() / TEXT("Tests") / FGuid::NewGuid().ToString())
 		{
-			for (const TCHAR* Name : {TEXT("Player"), TEXT("Enemies"), TEXT("Rooms"), TEXT("Scars"), TEXT("Tenant")})
+			for (const TCHAR* Name : {TEXT("Player"), TEXT("Enemies"), TEXT("Rooms"), TEXT("Scars"), TEXT("Tenant"), TEXT("View")})
 			{
 				const FString File = FString(Name) + TEXT(".json");
 				verify(IFileManager::Get().Copy(*(Folder / File), *(FPaths::ProjectContentDir() / TEXT("Data") / File)) == COPY_OK);
@@ -61,6 +61,8 @@ bool FGameDataValidTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Rooms.json was read"), Data.Rooms.EncountersPerClimb > 0);
 	TestTrue(TEXT("Scars.json was read"), Data.Scars.CleanCut.FirstHitDamage > 0.0f);
 	TestTrue(TEXT("Tenant.json was read"), Data.Tenant.Counters.Contains(TEXT("Sword")) && Data.Tenant.Counters[TEXT("Sword")].Damage > 0.0f);
+	TestEqual(TEXT("View.json was read"), Data.View.Colours.Morrow.A, static_cast<uint8>(255));
+	TestTrue(TEXT("Colours are read"), Data.View.Colours.Morrow != Data.View.Colours.Soldier);
 	return true;
 }
 
@@ -87,8 +89,11 @@ bool FGameDataInvalidTest::RunTest(const FString& Parameters)
 			{TEXT("Scars.json: Ragged.KillHeal is missing"), TEXT("Scars.json: Ragged.KilHeal is not a known field. Is it misspelled?")}},
 		{TEXT("Tenant.json"), TEXT("\"AttacksTaken\""), TEXT("\"AttackTaken\""),
 			{TEXT("Tenant.json: Counters.Sword.AttacksTaken is missing"), TEXT("Tenant.json: Counters.Sword.AttackTaken is not a known field. Is it misspelled?")}},
+		{TEXT("View.json"), TEXT("\"FollowTime\""), TEXT("\"FolowTime\""),
+			{TEXT("View.json: Camera.FollowTime is missing"), TEXT("View.json: Camera.FolowTime is not a known field. Is it misspelled?")}},
 
 		// Other mistakes.
+		{TEXT("View.json"), TEXT("\"#1565FF\""), TEXT("\"blue\""), {TEXT("View.json: Colours.Morrow must be a colour such as \"#1565FF\"")}},
 		{TEXT("Player.json"), TEXT("{ \"Damage\": 35 }"), TEXT("{ }"), {TEXT("Player.json: Attack.Hits[2].Damage is missing")}},
 		{TEXT("Player.json"), TEXT("\"Speed\": 6"), TEXT("\"Speed\": \"fast\""), {TEXT("Player.json: Move.Speed must be a number")}},
 		{TEXT("Player.json"), TEXT("\"Speed\": 6"), TEXT("\"Speed\": -6"), {TEXT("Player.json: Move.Speed must not be negative")}},

@@ -402,6 +402,88 @@ struct FTenantData
 	TMap<FName, FTenantCounterData> Counters;
 };
 
+USTRUCT()
+struct FCameraData
+{
+	GENERATED_BODY()
+
+	/** Degrees below level. */
+	UPROPERTY()
+	float AngleDown = 0.0f;
+
+	/** Degrees around, as seen from above. */
+	UPROPERTY()
+	float Turn = 0.0f;
+
+	UPROPERTY()
+	float Distance = 0.0f;
+
+	/** Width of the view, in degrees. */
+	UPROPERTY()
+	float FieldOfView = 0.0f;
+
+	/** How far the camera trails behind Morrow. 0 is not at all. */
+	UPROPERTY()
+	float FollowTime = 0.0f;
+};
+
+USTRUCT()
+struct FWallFadeData
+{
+	GENERATED_BODY()
+
+	/** Of a wall that hides Morrow. 1 is solid. */
+	UPROPERTY()
+	float Opacity = 0.0f;
+
+	UPROPERTY()
+	float Time = 0.0f;
+};
+
+USTRUCT()
+struct FColoursData
+{
+	GENERATED_BODY()
+
+	UPROPERTY()
+	FColor Morrow = FColor(ForceInit);
+
+	UPROPERTY()
+	FColor Soldier = FColor(ForceInit);
+
+	UPROPERTY()
+	FColor Crawler = FColor(ForceInit);
+
+	UPROPERTY()
+	FColor Tendril = FColor(ForceInit);
+
+	UPROPERTY()
+	FColor Tenant = FColor(ForceInit);
+
+	/** The beak that shows which way a character faces. */
+	UPROPERTY()
+	FColor Front = FColor(ForceInit);
+
+	UPROPERTY()
+	FColor Wall = FColor(ForceInit);
+};
+
+/** View.json. Changes how the game looks, never what happens in it. */
+USTRUCT()
+struct FViewData
+{
+	GENERATED_BODY()
+
+	UPROPERTY()
+	FCameraData Camera;
+
+	UPROPERTY()
+	FWallFadeData WallFade;
+
+	UPROPERTY()
+	FColoursData Colours;
+};
+
 /** Every game number. Each field is read from the file of the same name, such as Player.json. */
 USTRUCT()
 struct FGameData
@@ -422,6 +504,9 @@ struct FGameData
 
 	UPROPERTY()
 	FTenantData Tenant;
+
+	UPROPERTY()
+	FViewData View;
 };
 
 /**
