@@ -1,0 +1,270 @@
+{
+ "Units": "metres. X runs west to east, Y runs south to north. Block and trap positions are their south-west corner.",
+ "TrapSize": 2.0,
+ "DoorWidth": 3.0,
+ "MostEnemiesAlive": 6,
+ "Rooms": [
+  {
+   "Name": "Hall",
+   "Width": 18,
+   "Depth": 14,
+   "Entrance": { "Side": "south", "At": 9 },
+   "Exits": [
+    { "Side": "north", "At": 9 },
+    { "Side": "east", "At": 7 }
+   ],
+   "Blocks": [
+    { "X": 4, "Y": 3, "Width": 2, "Depth": 2, "Kind": "tall" },
+    { "X": 12, "Y": 3, "Width": 2, "Depth": 2, "Kind": "tall" },
+    { "X": 4, "Y": 9, "Width": 2, "Depth": 2, "Kind": "tall" },
+    { "X": 12, "Y": 9, "Width": 2, "Depth": 2, "Kind": "tall" }
+   ],
+   "Traps": [],
+   "Lamps": [
+    { "X": 3, "Y": 12.5 },
+    { "X": 15, "Y": 12.5 },
+    { "X": 16.5, "Y": 2 }
+   ],
+   "Spawns": [
+    { "X": 2, "Y": 7 },
+    { "X": 2, "Y": 12 },
+    { "X": 9, "Y": 11.5 },
+    { "X": 15.8, "Y": 11.8 },
+    { "X": 15.8, "Y": 5 },
+    { "X": 9, "Y": 7 },
+    { "X": 15, "Y": 1.6 }
+   ],
+   "Tendrils": [
+    { "X": 1, "Y": 1 },
+    { "X": 17, "Y": 13 }
+   ]
+  },
+  {
+   "Name": "Gallery",
+   "Width": 20,
+   "Depth": 11,
+   "Entrance": { "Side": "west", "At": 5.5 },
+   "Exits": [
+    { "Side": "east", "At": 5.5 },
+    { "Side": "north", "At": 13 }
+   ],
+   "Blocks": [
+    { "X": 4, "Y": 0, "Width": 1, "Depth": 4, "Kind": "low" },
+    { "X": 8, "Y": 7, "Width": 1, "Depth": 4, "Kind": "low" },
+    { "X": 12, "Y": 0, "Width": 1, "Depth": 4, "Kind": "low" },
+    { "X": 16, "Y": 7, "Width": 1, "Depth": 4, "Kind": "low" }
+   ],
+   "Traps": [
+    { "X": 9.5, "Y": 4.5 }
+   ],
+   "Lamps": [
+    { "X": 2, "Y": 10 },
+    { "X": 10.5, "Y": 10 },
+    { "X": 14.5, "Y": 1 }
+   ],
+   "Spawns": [
+    { "X": 6.5, "Y": 2 },
+    { "X": 10.5, "Y": 9 },
+    { "X": 14.5, "Y": 2 },
+    { "X": 18.5, "Y": 9 },
+    { "X": 18.3, "Y": 2 },
+    { "X": 10.5, "Y": 1.6 },
+    { "X": 6, "Y": 9 }
+   ],
+   "Tendrils": [
+    { "X": 10, "Y": 1 },
+    { "X": 19, "Y": 1 }
+   ]
+  },
+  {
+   "Name": "Quarry",
+   "Width": 17,
+   "Depth": 17,
+   "Entrance": { "Side": "south", "At": 8.5 },
+   "Exits": [
+    { "Side": "north", "At": 8.5 },
+    { "Side": "east", "At": 8.5 }
+   ],
+   "Blocks": [
+    { "X": 6, "Y": 6, "Width": 5, "Depth": 5, "Kind": "tall" }
+   ],
+   "Traps": [
+    { "X": 1.5, "Y": 7.5 },
+    { "X": 13.5, "Y": 11 }
+   ],
+   "Lamps": [
+    { "X": 3, "Y": 3 },
+    { "X": 15.9, "Y": 15.9 },
+    { "X": 14, "Y": 3 }
+   ],
+   "Spawns": [
+    { "X": 2.5, "Y": 13 },
+    { "X": 8.5, "Y": 14.5 },
+    { "X": 14.5, "Y": 14 },
+    { "X": 14.8, "Y": 5 },
+    { "X": 2.3, "Y": 5 },
+    { "X": 8.5, "Y": 12.8 },
+    { "X": 12.5, "Y": 12.5 }
+   ],
+   "Tendrils": [
+    { "X": 1, "Y": 16 },
+    { "X": 16, "Y": 1 }
+   ]
+  },
+  {
+   "Name": "Court",
+   "Width": 14,
+   "Depth": 14,
+   "Entrance": { "Side": "south", "At": 7 },
+   "Exits": [
+    { "Side": "north", "At": 7 },
+    { "Side": "east", "At": 7 }
+   ],
+   "Blocks": [
+    { "X": 0, "Y": 0, "Width": 3, "Depth": 3, "Kind": "tall" },
+    { "X": 11, "Y": 0, "Width": 3, "Depth": 3, "Kind": "tall" },
+    { "X": 0, "Y": 11, "Width": 3, "Depth": 3, "Kind": "tall" },
+    { "X": 11, "Y": 11, "Width": 3, "Depth": 3, "Kind": "tall" },
+    { "X": 6.25, "Y": 6.25, "Width": 1.5, "Depth": 1.5, "Kind": "low" }
+   ],
+   "Traps": [],
+   "Lamps": [
+    { "X": 7, "Y": 7 },
+    { "X": 3.5, "Y": 10.5 }
+   ],
+   "Spawns": [
+    { "X": 1.5, "Y": 7 },
+    { "X": 4.5, "Y": 12.3 },
+    { "X": 9.5, "Y": 12.3 },
+    { "X": 12.3, "Y": 4.6 },
+    { "X": 12.3, "Y": 9.4 },
+    { "X": 4.2, "Y": 9.8 }
+   ],
+   "Tendrils": [
+    { "X": 1, "Y": 9.5 },
+    { "X": 13, "Y": 3.8 }
+   ]
+  },
+  {
+   "Name": "Forge",
+   "Width": 20,
+   "Depth": 16,
+   "Entrance": { "Side": "west", "At": 3.5 },
+   "Exits": [
+    { "Side": "north", "At": 12.5 },
+    { "Side": "east", "At": 8 }
+   ],
+   "Blocks": [
+    { "X": 0, "Y": 9, "Width": 8, "Depth": 7, "Kind": "tall" },
+    { "X": 12, "Y": 4, "Width": 2, "Depth": 2, "Kind": "tall" },
+    { "X": 14.5, "Y": 11, "Width": 2, "Depth": 2, "Kind": "low" }
+   ],
+   "Traps": [
+    { "X": 8.8, "Y": 9.5 },
+    { "X": 8.8, "Y": 12.5 },
+    { "X": 4, "Y": 5.8 }
+   ],
+   "Lamps": [
+    { "X": 8.5, "Y": 8.5 },
+    { "X": 18.5, "Y": 14.5 },
+    { "X": 2, "Y": 1.5 }
+   ],
+   "Spawns": [
+    { "X": 9.5, "Y": 2 },
+    { "X": 17, "Y": 2.5 },
+    { "X": 17.5, "Y": 8.5 },
+    { "X": 12, "Y": 14 },
+    { "X": 18.3, "Y": 13 },
+    { "X": 6.5, "Y": 6.5 },
+    { "X": 11.2, "Y": 9 }
+   ],
+   "Tendrils": [
+    { "X": 19, "Y": 1 },
+    { "X": 9, "Y": 15 }
+   ]
+  },
+  {
+   "Name": "Narrows",
+   "Width": 20,
+   "Depth": 13,
+   "Entrance": { "Side": "west", "At": 6.5 },
+   "Exits": [
+    { "Side": "north", "At": 16 },
+    { "Side": "east", "At": 6.5 }
+   ],
+   "Blocks": [
+    { "X": 8.5, "Y": 0, "Width": 3, "Depth": 4.5, "Kind": "tall" },
+    { "X": 8.5, "Y": 8.5, "Width": 3, "Depth": 4.5, "Kind": "tall" },
+    { "X": 4, "Y": 5.5, "Width": 1.5, "Depth": 1.5, "Kind": "low" },
+    { "X": 15, "Y": 5.5, "Width": 1.5, "Depth": 1.5, "Kind": "low" }
+   ],
+   "Traps": [
+    { "X": 9, "Y": 5.5 }
+   ],
+   "Lamps": [
+    { "X": 2, "Y": 11.5 },
+    { "X": 19.2, "Y": 12.2 },
+    { "X": 18, "Y": 1.5 }
+   ],
+   "Spawns": [
+    { "X": 6.5, "Y": 11 },
+    { "X": 6.5, "Y": 2 },
+    { "X": 13.5, "Y": 11 },
+    { "X": 13.5, "Y": 2 },
+    { "X": 18.2, "Y": 10.5 },
+    { "X": 18, "Y": 3.5 },
+    { "X": 13, "Y": 6.5 }
+   ],
+   "Tendrils": [
+    { "X": 7.5, "Y": 1 },
+    { "X": 12.5, "Y": 12 }
+   ]
+  }
+ ],
+ "Waves": [
+  [
+   { "Crawler": 3 },
+   { "Soldier": 2 }
+  ],
+  [
+   { "Soldier": 2 },
+   { "Crawler": 4, "Tendril": 1 }
+  ],
+  [
+   { "Crawler": 3, "Soldier": 1 },
+   { "Soldier": 2, "Tendril": 1 }
+  ],
+  [
+   { "Crawler": 4, "Soldier": 1 },
+   { "Soldier": 3 }
+  ],
+  [
+   { "Crawler": 5 },
+   { "Soldier": 2, "Tendril": 1 },
+   { "Soldier": 2, "Crawler": 3 }
+  ]
+ ],
+ "Places": [
+  {
+   "Name": "Threshold",
+   "Width": 20,
+   "Depth": 18,
+   "Blocks": [
+    { "X": 2, "Y": 11.5, "Width": 4.5, "Depth": 4.5, "Kind": "low" },
+    { "X": 14.2, "Y": 3, "Width": 3, "Depth": 2.4, "Kind": "low" },
+    { "X": 2.2, "Y": 2.2, "Width": 2, "Depth": 2, "Kind": "tall" }
+   ]
+  },
+  {
+   "Name": "Home",
+   "Width": 15,
+   "Depth": 13,
+   "Blocks": [
+    { "X": 2.2, "Y": 8.6, "Width": 2.2, "Depth": 1.4, "Kind": "low" },
+    { "X": 0, "Y": 11.6, "Width": 3.4, "Depth": 1.4, "Kind": "low" },
+    { "X": 12.4, "Y": 9.6, "Width": 2.6, "Depth": 3.4, "Kind": "low" },
+    { "X": 13.6, "Y": 1.4, "Width": 1.4, "Depth": 2.2, "Kind": "low" }
+   ]
+  }
+ ]
+}
