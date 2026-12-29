@@ -22,4 +22,19 @@ All game numbers are starting points for testing.
 
 ## Setup
 
-You need Windows, Unreal Engine 5, Visual Studio with the C++ game tools, Git and Git LFS. Issue #1 adds the project and the exact engine version.
+You need Windows and:
+
+- **Unreal Engine 5.7.4**, from the Epic Games Launcher
+- **Visual Studio 2022 or later** with the C++ game tools, including the MSVC 14.44 compiler
+- **Git** and **Git LFS**. Run `git lfs install` once before you clone.
+
+Then, from the project folder:
+
+| Command | What it does |
+| --- | --- |
+| `Tools\Build.bat` | Compiles the project |
+| `Tools\Test.bat` | Runs every test whose name starts with `Unburied`, without opening a window. Returns an error code if one fails. Build first. |
+
+After building, open `Unburied.uproject` to start the editor.
+
+If Unreal Engine is not found, set `UE_ROOT` to its folder, such as `D:\Epic\UE_5.7`.
