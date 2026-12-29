@@ -5,7 +5,7 @@
 #if WITH_TESTS
 
 #include "GameFramework/Character.h"
-#include "Player/PlayerCommand.h"
+#include "Player/PlayerCommandComponent.h"
 #endif
 #include "TestFighter.generated.h"
 
@@ -26,7 +26,7 @@ struct FTestDamageEvent
  * It obeys player commands, or walks up to its target and hits it when bAutomatic is set.
  */
 UCLASS(NotBlueprintable, Transient)
-class ATestFighter : public ACharacter, public IPlayerCommandReceiver
+class ATestFighter : public ACharacter
 {
 	GENERATED_BODY()
 
@@ -35,7 +35,9 @@ public:
 
 	virtual void Tick(float DeltaSeconds) override;
 	virtual float TakeDamage(float Damage, const FDamageEvent& Event, AController* EventInstigator, AActor* Causer) override;
-	virtual void HandleCommand(const FPlayerCommand& Command) override;
+
+	UPROPERTY()
+	TObjectPtr<UPlayerCommandComponent> Commands;
 
 	FString Label;
 	bool bAutomatic = false;
@@ -46,7 +48,9 @@ public:
 	TArray<FTestDamageEvent>* Log = nullptr;
 
 private:
-	void TryAttack();
+	/** Both return false if it is too soon after the last attack. */
+	bool HandleCommand(const FPlayerCommand& Command);
+	bool TryAttack();
 
 	FVector2D MoveDirection = FVector2D::ZeroVector;
 	double NextAttackTime = 0.0;

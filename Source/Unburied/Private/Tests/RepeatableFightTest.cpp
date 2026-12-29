@@ -57,7 +57,7 @@ namespace
 		{
 			Script.Add({Time, {EPlayerAction::Attack}});
 		}
-		TestWorld.Run(10.0, Script, Fighters[0]);
+		TestWorld.Run(10.0, Script, Fighters[0]->Commands);
 
 		for (const ATestFighter* Fighter : Fighters)
 		{

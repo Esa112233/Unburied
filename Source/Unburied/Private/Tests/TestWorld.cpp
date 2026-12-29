@@ -6,6 +6,8 @@
 #include "Components/BoxComponent.h"
 #include "Engine/CollisionProfile.h"
 #include "Engine/Engine.h"
+#include "Engine/LocalPlayer.h"
+#include "GameFramework/GameModeBase.h"
 
 FTestWorld::FTestWorld(int32 Seed)
 {
@@ -31,6 +33,10 @@ FTestWorld::FTestWorld(int32 Seed)
 
 FTestWorld::~FTestWorld()
 {
+	while (GameInstance->GetNumLocalPlayers() > 0)
+	{
+		GameInstance->RemoveLocalPlayer(GameInstance->GetLocalPlayerByIndex(0));
+	}
 	World->EndPlay(EEndPlayReason::Quit);
 	GEngine->DestroyWorldContext(World.Get());
 	World->DestroyWorld(false);
@@ -45,6 +51,18 @@ FVector FTestWorld::RandomPoint(double HalfSize, double Height) const
 	return FVector(X, Y, Height);
 }
 
+APlayerController& FTestWorld::AddPlayer(TSubclassOf<APlayerController> ControllerClass)
+{
+	World->GetAuthGameMode()->PlayerControllerClass = ControllerClass;
+
+	// UGameInstance::CreateLocalPlayer does the same, but needs a window.
+	ULocalPlayer* Player = NewObject<ULocalPlayer>(GEngine, GEngine->LocalPlayerClass);
+	GameInstance->AddLocalPlayer(Player, FPlatformUserId::CreateFromInternalId(0));
+	FString Error;
+	verifyf(Player->SpawnPlayActor(FString(), Error, World.Get()), TEXT("%s"), *Error);
+	return *Player->GetPlayerController(World.Get());
+}
+
 void FTestWorld::Step()
 {
 	// Timers fire at most once per engine frame, so each step has to count as a frame.
@@ -52,7 +70,7 @@ void FTestWorld::Step()
 	World->Tick(LEVELTICK_All, 1.0f / StepsPerSecond);
 }
 
-void FTestWorld::Run(double Seconds, TConstArrayView<FScriptedCommand> Script, IPlayerCommandReceiver* Receiver)
+void FTestWorld::Run(double Seconds, TConstArrayView<FScriptedCommand> Script, UPlayerCommandComponent* Receiver)
 {
 	check(Script.IsEmpty() || Receiver);
 
@@ -63,7 +81,7 @@ void FTestWorld::Run(double Seconds, TConstArrayView<FScriptedCommand> Script, I
 		{
 			if (FMath::RoundToInt32(Entry.Time * StepsPerSecond) == Index)
 			{
-				Receiver->HandleCommand(Entry.Command);
+				Receiver->SendCommand(Entry.Command);
 			}
 		}
 		Step();

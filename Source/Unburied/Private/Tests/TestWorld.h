@@ -6,7 +6,8 @@
 
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
-#include "Player/PlayerCommand.h"
+#include "GameFramework/PlayerController.h"
+#include "Player/PlayerCommandComponent.h"
 #include "UObject/StrongObjectPtr.h"
 
 /** A player command and when to send it, in seconds from the start of the run. */
@@ -45,11 +46,14 @@ public:
 	/** Picks a point from the climb's random stream, within HalfSize of the centre on X and Y. */
 	FVector RandomPoint(double HalfSize, double Height) const;
 
+	/** Adds a player, as if someone sat down at this computer. They get the usual character for the game mode. */
+	APlayerController& AddPlayer(TSubclassOf<APlayerController> ControllerClass);
+
 	/** Moves time forward by one step. */
 	void Step();
 
 	/** Moves time forward, sending each command to the receiver just before the step it falls on. */
-	void Run(double Seconds, TConstArrayView<FScriptedCommand> Script = {}, IPlayerCommandReceiver* Receiver = nullptr);
+	void Run(double Seconds, TConstArrayView<FScriptedCommand> Script = {}, UPlayerCommandComponent* Receiver = nullptr);
 
 private:
 	TStrongObjectPtr<UGameInstance> GameInstance;
